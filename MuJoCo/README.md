@@ -77,9 +77,9 @@
 
 | `--layout` | 一圈参考长度，含断路 | 用途 |
 | --- | ---: | --- |
-| [standard](scenes/standard/track.json) | 55.07 m | 无黑边、5 块交错红砖、八字先左后右、无门架 |
+| [standard](layouts/standard.json) | 55.07 m | 无黑边、5 块交错红砖、八字先左后右、无门架 |
 | compact | 41.87 m | 预赛尺度、45 cm 路宽、50 cm 八字半径、压缩直道 |
-| [edged](scenes/edged/track.json) | 54.99 m | 黑边、低照、砖间净距 11 cm、反向换环、入口门架 |
+| [edged](layouts/edged.json) | 54.99 m | 黑边、低照、砖间净距 11 cm、反向换环、入口门架 |
 | mirror | 54.72 m | 左右镜像、4 砖、53 cm 八字半径 |
 | detour | 69.77 m | 发车离入口 3.38 m，断口直连穿过其他路段，需绕蓝布 |
 | ring_exit | 56.32 m | 先八字后单环，半径 50 cm 的单环接近出口，净直道约 26 cm |
