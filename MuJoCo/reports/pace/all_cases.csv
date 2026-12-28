@@ -1,0 +1,42 @@
+﻿group,case,args,old_end,new_end,old_s,new_s,saved_s,old_mps,new_mps,old_pass,new_pass,both_pass,faster_if_both,old_loss_ms,new_loss_ms,old_slip,new_slip,old_penalty_s,new_penalty_s,old_peak_A,new_peak_A,old_stop_mm,new_stop_mm
+layouts,standard,--layout standard --duration 141,FINISHED,FINISHED,54.266716,49.605852,4.660864,2.02195,2.21267,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2104,7.8763,4.608,8.367
+layouts,edged,--layout edged --duration 141,FINISHED,FINISHED,54.171629,49.396669,4.77496,2.02493,2.22191,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2322,8.0272,8.849,4.47
+layouts,mirror,--layout mirror --duration 141,FINISHED,FINISHED,53.849742,49.497936,4.351806,2.02208,2.20034,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1907,8.0127,7.18,7.73
+layouts,compact,--layout compact --duration 141,FINISHED,FINISHED,44.263622,41.211162,3.05246,1.89141,2.03147,0,1,0,,286.0,0.0,0,0,0.0,0.0,7.2063,7.8232,2.198,-2.708
+layouts,detour,--layout detour --duration 141,FINISHED,FINISHED,77.333993,64.574496,12.759497,1.79852,2.15408,0,1,0,,2.0,0.0,0,0,0.0,0.0,7.2263,7.9997,5.677,7.081
+layouts,ring_exit,--layout ring_exit --duration 141,FINISHED,FINISHED,54.810119,49.96772,4.842399,2.05065,2.25006,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2383,8.0217,6.924,8.922
+layouts,ring_entry,--layout ring_entry --duration 141,FINISHED,FINISHED,52.820253,48.619044,4.201209,2.06611,2.24493,0,0,0,,2.0,2.0,0,0,0.0,0.0,7.2091,7.9005,4.221,-0.87
+layouts,standard_22189,--layout standard --course-seed 22189 --duration 141,FINISHED,FINISHED,54.082871,49.336211,4.74666,2.01553,2.20963,1,0,0,,0.0,2.0,0,0,0.0,0.0,7.1898,7.983,8.317,7.166
+layouts,edged_22189,--layout edged --course-seed 22189 --duration 141,FINISHED,FINISHED,53.329108,49.167271,4.161837,2.03589,2.208,1,0,0,,0.0,2.0,0,0,0.0,0.0,7.2157,7.935,7.617,8.365
+layouts,mirror_22189,--layout mirror --course-seed 22189 --duration 141,FINISHED,FINISHED,60.724869,50.760938,9.963931,1.78774,2.13835,0,1,0,,0.0,0.0,0,0,0.0,0.0,7.1978,7.8844,7.665,9.872
+layouts,compact_22189,--layout compact --course-seed 22189 --duration 141,FINISHED,FINISHED,41.352963,41.721937,-0.368974,1.87655,2.0101,0,0,0,,346.0,0.0,0,0,60.0,0.0,7.2218,7.8973,0.957,0.763
+layouts,detour_22189,--layout detour --course-seed 22189 --duration 141,FINISHED,FINISHED,83.099494,65.485102,17.614392,1.66049,2.10876,0,1,0,,0.0,0.0,0,0,0.0,0.0,7.2373,7.9918,3.811,6.066
+layouts,ring_exit_22189,--layout ring_exit --course-seed 22189 --duration 141,FINISHED,FINISHED,54.830775,50.084386,4.746389,2.04342,2.23757,1,0,0,,0.0,2.0,0,0,0.0,0.0,7.2115,7.9682,9.861,9.103
+layouts,ring_entry_22189,--layout ring_entry --course-seed 22189 --duration 141,FINISHED,FINISHED,51.406754,48.143129,3.263625,2.10426,2.24719,0,1,0,,28.0,0.0,0,0,0.0,0.0,7.2143,7.8721,2.569,0.703
+angles,offset,--layout standard --exit-deg 0 --exit-dx -0.62,FINISHED,FINISHED,55.248587,50.880905,4.367682,2.02526,2.20045,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2032,7.8476,-0.882,0.898
+angles,slant,--layout standard --exit-deg -15 --exit-dx -0.45,FINISHED,FINISHED,56.006832,51.642321,4.364511,2.02413,2.19792,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1816,7.8532,-0.281,0.48
+angles,control,--layout standard --exit-deg 0 --exit-dx 0,FINISHED,FINISHED,54.266716,49.605852,4.660864,2.02195,2.21267,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2104,7.8763,4.608,8.367
+angles,mirror,--layout mirror --exit-deg -15 --exit-dx -0.45,FINISHED,FINISHED,55.466671,51.397808,4.068863,2.02722,2.18973,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1821,8.0161,0.641,-0.203
+angles,shallow,--layout standard --exit-deg -10 --exit-dx 0.18,FINISHED,FINISHED,55.689593,51.409211,4.280382,2.02093,2.19262,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2109,7.8909,-1.219,-0.011
+angles,opposite,--layout standard --exit-deg 7 --exit-dx -0.35,FINISHED,FINISHED,54.960455,50.626946,4.333509,2.01249,2.18571,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1952,7.8992,-0.475,-1.815
+angles,wide,--layout standard --exit-deg -22 --exit-dx -0.85,FINISHED,FINISHED,57.544957,53.172526,4.372431,2.02034,2.19109,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2046,7.8672,-0.888,-0.393
+angles,black,--layout edged --exit-deg -12 --exit-dx -0.35,FINISHED,FINISHED,55.414831,50.92111,4.493721,2.02879,2.21062,1,0,0,,0.0,2.0,0,0,0.0,0.0,7.1989,8.0251,-0.189,-0.258
+checks,unseen_22190,--layout standard --exit-deg -18 --exit-dx -0.58 --course-seed 22190,FINISHED,FINISHED,56.957525,52.340037,4.617488,1.98375,2.16403,0,1,0,,0.0,0.0,0,0,0.0,0.0,7.2256,7.8908,-0.48,-1.071
+checks,unseen_22191,--layout mirror --exit-deg -11 --exit-dx -0.14 --course-seed 22191,FINISHED,FINISHED,55.601912,51.14317,4.458742,2.0208,2.19776,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1931,8.0251,-1.219,0.256
+checks,unseen_22192,--layout edged --exit-deg -9 --exit-dx 0.12 --course-seed 22192,FINISHED,FINISHED,56.196787,51.422141,4.774646,1.9881,2.17476,0,0,0,,0.0,2.0,0,0,0.0,0.0,7.204,8.0284,-2.562,0.505
+checks,unseen_22193,--layout standard --exit-deg 4 --exit-dx -0.55 --course-seed 22193,FINISHED,FINISHED,54.617007,50.399407,4.2176,2.02511,2.19607,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2195,7.9481,-0.775,-0.534
+checks,unseen_22194,--layout mirror --exit-deg -13 --exit-dx -0.32 --course-seed 22194,FINISHED,FINISHED,55.286857,50.926662,4.360195,2.01942,2.19486,1,0,0,,0.0,2.0,0,0,0.0,0.0,7.1897,7.8757,-2.039,-1.867
+checks,unseen_22195,--layout edged --exit-deg -20 --exit-dx -0.72 --course-seed 22195,FINISHED,FINISHED,56.573333,52.561295,4.012038,2.01133,2.16877,0,1,0,,2.0,0.0,0,0,0.0,0.0,7.1858,8.0296,-0.432,-0.163
+stress,noise_17,--seed 17,FINISHED,FINISHED,54.281235,49.626394,4.654841,2.0217,2.21171,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1851,7.8463,7.972,7.012
+stress,noise_2208,--seed 2208,FINISHED,FINISHED,54.294385,49.5942,4.700185,2.02157,2.21335,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2319,7.8614,8.952,8.194
+stress,noise_9921,--seed 9921,FINISHED,FINISHED,54.319048,49.613633,4.705415,2.02012,2.2123,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1695,7.8628,9.053,8.569
+stress,latency_2,--latency 2,FINISHED,FINISHED,54.599945,49.892193,4.707752,2.01292,2.20449,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.2034,7.8394,9.051,8.753
+stress,fifty_hz,--hz 50,FINISHED,FINISHED,54.763444,50.259841,4.503603,2.00848,2.19056,0,0,0,,2.0,78.0,0,0,0.0,0.0,7.1979,7.8112,7.89,2.742
+stress,drop_25,--drop-every 25,FINISHED,FINISHED,54.319956,49.691094,4.628862,2.01999,2.20828,1,1,1,1,0.0,0.0,0,0,0.0,0.0,7.1832,7.8634,6.974,9.733
+stress,shadow,--shadow-band --gain .85,NO_PROGRESS,NO_PROGRESS,,,,,,0,0,0,,0.0,0.0,0,0,0.0,0.0,4.9522,4.9522,,
+stress,pitch_30,--pitch 30,FINISHED,FINISHED,55.834448,50.446887,5.387561,1.99458,2.20829,0,0,0,,2.0,2.0,0,0,0.0,0.0,7.2218,7.7625,35.829,32.537
+stress,scale_101,--wheel-scale 1.01,FINISHED,FINISHED,54.521079,49.930205,4.590874,2.00951,2.19393,0,1,0,,0.0,0.0,0,0,0.0,0.0,7.217,7.9736,2.221,3.2
+stress,low_grip,--mu .75,FINISHED,FINISHED,54.232183,49.585005,4.647178,2.02453,2.21449,0,0,0,,84.0,272.0,0,12,0.0,0.0,7.241,7.8784,6.135,7.507
+stress,fan_off,--fan-n 0,FINISHED,BOUNDARY,54.251958,,,2.02438,,0,0,0,,2964.0,1322.0,0,0,0.0,0.0,4.9027,5.5235,8.545,
+stress,low_charge,,FINISHED,FINISHED,54.260222,49.605874,4.654348,2.02254,2.2127,1,0,0,,0.0,12.0,0,0,0.0,0.0,7.29,7.9619,8.485,8.814
+stress,blackout,--blackout-at 6 --blackout-for .3,NO_PROGRESS,NO_PROGRESS,,,,,,0,0,0,,0.0,292.0,0,0,0.0,0.0,6.2027,7.106,,

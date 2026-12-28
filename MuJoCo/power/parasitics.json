@@ -1,0 +1,9 @@
+{
+  "bridge_feed_nh": 26.0,
+  "local_effective_uf": 10.0,
+  "local_esr_mohm": 9.0,
+  "local_esl_nh": 1.8,
+  "ceramic_nf": 100.0,
+  "ceramic_esr_mohm": 25.0,
+  "ceramic_esl_nh": 0.9
+}

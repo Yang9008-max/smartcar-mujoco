@@ -1,0 +1,345 @@
+{
+  "test": "87e3c4e11e53ceb59361f3c37de526712faf1f5aaf69be9357325051ce435d5f",
+  "build": "ae21a593a8e57f1e6699a4f3940b2870ba9da42bdc91fb7b8de8228a6b66ecdd",
+  "profiles": {
+    "balance": {
+      "grams": 20,
+      "old": {
+        "total": 34,
+        "finish": 33,
+        "passed": 30,
+        "lost": 2,
+        "slip": 0,
+        "penalty": 3,
+        "fail": [
+          {
+            "id": "layouts_ring_entry_balance_20",
+            "args": "--layout ring_entry --duration 141",
+            "why": "罚 30 秒"
+          },
+          {
+            "id": "layouts_ring_entry_22189_balance_20",
+            "args": "--layout ring_entry --course-seed 22189 --duration 141",
+            "why": "罚 30 秒"
+          },
+          {
+            "id": "fresh_compact_balance_20",
+            "args": "--layout compact --course-seed 36110 --duration 141",
+            "why": "越界或翻车"
+          },
+          {
+            "id": "fresh_ring_entry_balance_20",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 4 ms，罚 30 秒"
+          }
+        ],
+        "both_laps_2": 33,
+        "contact": 1,
+        "alarm": 0,
+        "worst_lap_mps": 2.00847,
+        "max_pack_A": 8.0376,
+        "min_bus_V": 7.2934
+      },
+      "first27": {
+        "total": 27,
+        "finish": 27,
+        "passed": 27,
+        "lost": 0,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [],
+        "both_laps_2": 27,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 2.00847,
+        "max_pack_A": 8.0376,
+        "min_bus_V": 7.2953
+      },
+      "second7": {
+        "total": 7,
+        "finish": 7,
+        "passed": 6,
+        "lost": 1,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "fresh_ring_entry_balance_20",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 4 ms"
+          }
+        ],
+        "both_laps_2": 7,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 2.02871,
+        "max_pack_A": 8.0318,
+        "min_bus_V": 7.2934
+      },
+      "development": {
+        "total": 34,
+        "finish": 34,
+        "passed": 33,
+        "lost": 1,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "fresh_ring_entry_balance_20",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 4 ms"
+          }
+        ],
+        "both_laps_2": 34,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 2.00847,
+        "max_pack_A": 8.0376,
+        "min_bus_V": 7.2934
+      },
+      "new7": {
+        "total": 7,
+        "finish": 7,
+        "passed": 6,
+        "lost": 0,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "new_compact_balance_20",
+            "args": "--layout compact --course-seed 76214 --duration 141",
+            "why": "圈速未达标"
+          }
+        ],
+        "both_laps_2": 6,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.96557,
+        "max_pack_A": 8.0317,
+        "min_bus_V": 7.293
+      },
+      "both_ok": {
+        "both": 30,
+        "faster": 0,
+        "median_s": 0.0
+      },
+      "recovered": [
+        "layouts_ring_entry_balance_20",
+        "layouts_ring_entry_22189_balance_20",
+        "fresh_compact_balance_20"
+      ],
+      "regressed": [],
+      "standard_identical": {
+        "motor": [
+          26105,
+          58
+        ],
+        "board": [
+          26105,
+          128
+        ],
+        "power": [
+          26105,
+          20
+        ]
+      }
+    },
+    "reserve": {
+      "grams": 0,
+      "old": {
+        "total": 34,
+        "finish": 34,
+        "passed": 30,
+        "lost": 2,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "layouts_compact",
+            "args": "--layout compact --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "layouts_compact_22189",
+            "args": "--layout compact --course-seed 22189 --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "fresh_compact_reserve_0",
+            "args": "--layout compact --course-seed 36110 --duration 141",
+            "why": "失载 26 ms，圈速未达标"
+          },
+          {
+            "id": "fresh_ring_entry_reserve_0",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 2 ms"
+          }
+        ],
+        "both_laps_2": 31,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.93779,
+        "max_pack_A": 8.0303,
+        "min_bus_V": 7.294
+      },
+      "first27": {
+        "total": 27,
+        "finish": 27,
+        "passed": 25,
+        "lost": 0,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "layouts_compact_reserve_0",
+            "args": "--layout compact --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "layouts_compact_22189_reserve_0",
+            "args": "--layout compact --course-seed 22189 --duration 141",
+            "why": "圈速未达标"
+          }
+        ],
+        "both_laps_2": 25,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.94561,
+        "max_pack_A": 8.0303,
+        "min_bus_V": 7.294
+      },
+      "second7": {
+        "total": 7,
+        "finish": 7,
+        "passed": 5,
+        "lost": 1,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "fresh_compact_reserve_0",
+            "args": "--layout compact --course-seed 36110 --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "fresh_ring_entry_reserve_0",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 2 ms"
+          }
+        ],
+        "both_laps_2": 6,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.96485,
+        "max_pack_A": 8.0209,
+        "min_bus_V": 7.3008
+      },
+      "development": {
+        "total": 34,
+        "finish": 34,
+        "passed": 30,
+        "lost": 1,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "layouts_compact_reserve_0",
+            "args": "--layout compact --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "layouts_compact_22189_reserve_0",
+            "args": "--layout compact --course-seed 22189 --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "fresh_compact_reserve_0",
+            "args": "--layout compact --course-seed 36110 --duration 141",
+            "why": "圈速未达标"
+          },
+          {
+            "id": "fresh_ring_entry_reserve_0",
+            "args": "--layout ring_entry --course-seed 36113 --duration 141",
+            "why": "失载 2 ms"
+          }
+        ],
+        "both_laps_2": 31,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.94561,
+        "max_pack_A": 8.0303,
+        "min_bus_V": 7.294
+      },
+      "new7": {
+        "total": 7,
+        "finish": 7,
+        "passed": 6,
+        "lost": 0,
+        "slip": 0,
+        "penalty": 0,
+        "fail": [
+          {
+            "id": "new_compact_reserve_0",
+            "args": "--layout compact --course-seed 76214 --duration 141",
+            "why": "圈速未达标"
+          }
+        ],
+        "both_laps_2": 6,
+        "contact": 0,
+        "alarm": 0,
+        "worst_lap_mps": 1.90969,
+        "max_pack_A": 8.0012,
+        "min_bus_V": 7.2974
+      },
+      "both_ok": {
+        "both": 30,
+        "faster": 0,
+        "median_s": 0.0
+      },
+      "recovered": [],
+      "regressed": [],
+      "standard_identical": {
+        "motor": [
+          26895,
+          58
+        ],
+        "board": [
+          26895,
+          128
+        ],
+        "power": [
+          26895,
+          20
+        ]
+      }
+    }
+  },
+  "same_conditions": {
+    "development": {
+      "both": 30,
+      "faster": 30,
+      "median_s": 1.429683
+    },
+    "new7": {
+      "both": 6,
+      "faster": 6,
+      "median_s": 1.48729
+    }
+  },
+  "entry_36113_zero_load": [
+    {
+      "wheel": "front",
+      "t_s": 5.67,
+      "preceding_N": 2.2635,
+      "following_N": 3.3445,
+      "speed_mps": 0.72044
+    },
+    {
+      "wheel": "front",
+      "t_s": 20.662,
+      "preceding_N": 5.0393,
+      "following_N": 6.8287,
+      "speed_mps": 1.91175
+    }
+  ]
+}

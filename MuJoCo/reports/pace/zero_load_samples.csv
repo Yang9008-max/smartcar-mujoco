@@ -1,0 +1,8 @@
+﻿group,case,wheel,t_s,area,body_mps,frame_t_s,pitch_before_70ms_deg,body_pitch_deg,pitch_after_70ms_deg,load_prev_N,load_N,load_next_N
+angles,black,front,3.9,ramp,0.81618,3.9,-8.81049,-4.65882,-0.71908,1.741293,0,5.326551
+checks,unseen_22192,right,4.978,ramp,1.29411,4.98,13.73014,13.72579,8.75319,1.072509,0,1.827997
+checks,unseen_22194,right,30.138,ramp,1.30109,30.14,11.50457,11.52686,11.35864,0.789242,0,2.086909
+layouts,ring_entry,front,29.964,ramp,0.81389,29.96,-7.6071,-3.43506,-0.17606,1.840318,0,5.324972
+layouts,standard_22189,front,27.608,ramp,0.70761,27.61,0.00142,-0.33338,-2.63653,1.686832,0,5.639344
+layouts,edged_22189,front,28.244,ramp,0.76614,28.24,-8.51662,-8.01501,-5.23247,1.27281,0,4.936984
+layouts,ring_exit_22189,left,45.37,bend,2.22572,45.37,0.05597,0.10222,0.09546,0.777602,0,0.965797

@@ -1,0 +1,44 @@
+{
+  "build": "ae21a593a8e57f1e6699a4f3940b2870ba9da42bdc91fb7b8de8228a6b66ecdd",
+  "archive_sha256": "b322ef50d674f2bce824850e1274f74ad6624ea0273aa1438dc953c1658e59d8",
+  "files": 37,
+  "profiles": {
+    "reserve": {
+      "native_smoke": true,
+      "cortex_m7_objects": true,
+      "replay": {
+        "practice": {
+          "frames": 5380,
+          "max_wheel_diff": 0.0,
+          "max_angle_diff": 4.998928308484751e-06
+        }
+      }
+    },
+    "balance": {
+      "native_smoke": true,
+      "cortex_m7_objects": true,
+      "replay": {
+        "entry": {
+          "frames": 5123,
+          "max_wheel_diff": 0.0,
+          "max_angle_diff": 4.998928308484751e-06
+        },
+        "bricks": {
+          "frames": 4380,
+          "max_wheel_diff": 0.0,
+          "max_angle_diff": 4.996891021735728e-06
+        },
+        "entry_36113": {
+          "frames": 5087,
+          "max_wheel_diff": 0.0,
+          "max_angle_diff": 4.998928308484751e-06
+        },
+        "standard": {
+          "frames": 5222,
+          "max_wheel_diff": 0.0,
+          "max_angle_diff": 4.999370574965134e-06
+        }
+      }
+    }
+  }
+}

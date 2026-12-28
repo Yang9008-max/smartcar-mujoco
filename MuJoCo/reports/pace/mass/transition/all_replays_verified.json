@@ -1,0 +1,82 @@
+{
+  "test": "87e3c4e11e53ceb59361f3c37de526712faf1f5aaf69be9357325051ce435d5f",
+  "evidence": {
+    "entry": {
+      "controller": "balance",
+      "frames": 5123,
+      "physical_samples": 25610,
+      "arm": {
+        "frames": 5123,
+        "max_wheel_diff": 4.76837158203125e-07,
+        "max_angle_diff": 5.002653598783213e-06
+      },
+      "native": {
+        "frames": 5123,
+        "max_wheel_diff": 0.0,
+        "max_angle_diff": 4.998928308484751e-06
+      }
+    },
+    "bricks": {
+      "controller": "balance",
+      "frames": 4380,
+      "physical_samples": 21895,
+      "arm": {
+        "frames": 4380,
+        "max_wheel_diff": 4.76837158203125e-07,
+        "max_angle_diff": 4.996891021735728e-06
+      },
+      "native": {
+        "frames": 4380,
+        "max_wheel_diff": 0.0,
+        "max_angle_diff": 4.996891021735728e-06
+      }
+    },
+    "entry_36113": {
+      "controller": "balance",
+      "frames": 5087,
+      "physical_samples": 25430,
+      "arm": {
+        "frames": 5087,
+        "max_wheel_diff": 4.76837158203125e-07,
+        "max_angle_diff": 5.002653598783213e-06
+      },
+      "native": {
+        "frames": 5087,
+        "max_wheel_diff": 0.0,
+        "max_angle_diff": 4.998928308484751e-06
+      }
+    },
+    "practice": {
+      "controller": "reserve",
+      "frames": 5380,
+      "physical_samples": 26895,
+      "arm": {
+        "frames": 5380,
+        "max_wheel_diff": 4.76837158203125e-07,
+        "max_angle_diff": 5.002653598783213e-06
+      },
+      "native": {
+        "frames": 5380,
+        "max_wheel_diff": 0.0,
+        "max_angle_diff": 4.998928308484751e-06
+      }
+    },
+    "standard": {
+      "controller": "balance",
+      "frames": 5222,
+      "physical_samples": 26105,
+      "arm": {
+        "frames": 5222,
+        "max_wheel_diff": 4.76837158203125e-07,
+        "max_angle_diff": 4.999370574965134e-06
+      },
+      "native": {
+        "frames": 5222,
+        "max_wheel_diff": 0.0,
+        "max_angle_diff": 4.999370574965134e-06
+      }
+    }
+  },
+  "total_frames": 25192,
+  "total_samples": 125935
+}

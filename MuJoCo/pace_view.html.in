@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相机如何安排车速 · 曲径通幽</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10372f;--muted:#566d65;--green:#087856;--blue:#3c50a4;--paper:#edf4ef;--hair:#d7e3dd;--tile:white;--pale:#d5f3df;--accent:#e07431}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,'Microsoft Yahei UI',sans-serif;font-variant-numeric:tabular-nums}
+header{background:#10372f;color:white}header>div,main{width:min(1160px,94vw);margin:auto}
+header>div,nav,.line,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header>div{padding:19px 0}header small{color:#c8f7b1}h1,h2,p,dl{margin:0}h1{font-size:clamp(22px,3.4vw,32px)}h2{font-size:19px}
+main{padding:18px 0 32px}nav{justify-content:start;margin-bottom:14px;gap:7px}
+button,select,a{font:inherit;color:inherit;cursor:pointer}a{color:var(--green);text-underline-offset:4px}header a{color:white}
+button,select{background:var(--tile);border:1px solid var(--hair);border-radius:9px;padding:7px 14px;min-height:42px}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+button:hover,select:hover{box-shadow:0 0 0 2px var(--green)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#play{min-width:78px}.panel{background:var(--tile);padding:20px;border-radius:17px;min-width:0}
+section{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}
+#photo{width:100%;background:#172329;display:block;margin:13px 0;border-radius:11px;aspect-ratio:188/120}
+small,.note,.label{font-size:14px;color:var(--muted)}
+#legend,.keys{display:flex;flex-wrap:wrap;gap:7px 17px}
+#legend span:before,.keys span:before{content:"";display:inline-block;background:var(--dot);height:10px;width:10px;border-radius:50%;margin-right:6px}
+#legend .dash:before{background:none;border-radius:0;border-top:3px dashed var(--green);width:20px;height:4px}
+#state{border-radius:7px;font-size:14px;padding:4px 10px;background:var(--pale);color:var(--green)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:14px 0}
+.pair b{font-size:clamp(27px,3.3vw,42px);line-height:1.18;font-weight:630;display:block}
+.big{border-left:4px solid var(--tone);padding-left:13px;color:var(--tone)}
+#reason{min-height:86px;background:var(--paper);border-radius:11px;padding:13px 15px}
+#reason p{font-size:15px;margin-top:5px}dl{margin-top:9px}
+dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--hair);padding:6px 0}
+dt{font-size:14px;color:var(--muted)}dd{font-size:15px;font-weight:570;margin:0;text-align:right}
+footer{color:var(--muted);margin:15px 2px;font-size:14px}
+#motion{margin-top:13px;border-top:1px solid var(--hair);padding-top:10px;font-size:15px}
+#motion summary{cursor:pointer;color:var(--green);font-weight:600;padding:4px 0}
+#motion p{font-size:14px;margin-top:8px;color:var(--muted)}
+#motion dl{margin-top:2px}
+#controls{margin-top:14px}#curve{width:100%;height:128px;display:block;touch-action:pan-y;cursor:crosshair}
+input[type=range]{accent-color:var(--green);cursor:ew-resize;width:100%;height:30px;margin:0}
+label{display:flex;align-items:center;gap:6px}button,select{font-size:15px}.bar{justify-content:start;gap:8px}
+#jump{margin-left:auto}#pos{font-size:22px;font-weight:650}
+@media(prefers-color-scheme:dark){:root{--ink:#d6f5e5;--paper:#0e211d;--tile:#18332b;--hair:#35544b;--green:#7ed7b8;--blue:#aebdff;--muted:#b1c9c1;--pale:#224c3d}}
+@media(max-width:760px){section{grid-template-columns:1fr}.panel{padding:14px}button,select{padding:7px 10px;min-height:44px}#jump{margin:0}h2{font-size:17px}.big{padding-left:8px}.bar,nav{gap:6px}#reason{min-height:0}dl>div{flex-wrap:wrap}#pos{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div><div><small>曲径通幽　 / 　MuJoCo　 / 　2S 参考板</small><h1>相机如何安排车速</h1></div><div class="bar">@@LINKS@@</div></div></header>
+<main>
+<noscript><p>预览未启用脚本，请在本机浏览器打开本页，并保留同目录中的 camera 文件夹。</p></noscript>
+<nav aria-label="典型路段" id="choices"></nav>
+<section>
+<div class="panel">
+<div class="line"><h2 id="scene">第一圈</h2><small id="frame"></small></div>
+<canvas id="photo" width="752" height="480" aria-label="本车灰度图和左右边界、中点"></canvas>
+<div class="line" style="gap:5px"><div class="note" id="legend"><span style="--dot:#16ad75">左边界</span><span style="--dot:#f68d33">右边界</span><span style="--dot:#4864d3">双边中点</span><span class="dash">远处扩展</span></div><label class="note"><input type="checkbox" id="overlay" checked>显示标记</label></div>
+<small id="warn" role="alert"></small>
+</div>
+<div class="panel">
+<div class="line"><h2>这一帧的判断</h2><span id="state"></span></div>
+<div class="pair"><div class="big" style="--tone:var(--blue)"><small>速度指令 · m/s</small><b id="target"></b></div><div class="big" style="--tone:var(--green)"><small>车身实速 · m/s</small><b id="speed"></b></div></div>
+<div id="reason"><strong id="cue"></strong><p id="detail"></p></div>
+<dl>
+<div><dt>后轮目标　左 / 右</dt><dd id="wheels"></dd></div>
+<div><dt>轮速估计 / 陀螺仪 Z 轴</dt><dd id="measured"></dd></div>
+<div><dt>图像阈值 / 画面延迟</dt><dd id="cut"></dd></div>
+<div><dt>电池电流</dt><dd id="pack"></dd></div>
+</dl>
+<details id="motion" hidden>
+<summary>用编码器和陀螺仪核对弯速</summary>
+<dl>
+<div><dt>延迟期间估计行程</dt><dd id="travel"></dd></div>
+<div><dt>扣除零偏的角速度</dt><dd id="yawCorr"></dd></div>
+<div><dt>视觉所需曲率 / 运动曲率绝对值</dt><dd id="curvatures"></dd></div>
+<div><dt>横向加速度估计 / IMU 比力 Y</dt><dd id="accels"></dd></div>
+</dl>
+<p>相机看前方，轮速与角速度反映此刻。两者不要求相等。左转为正，未计算的量显示为“—”。平面稳态时可用车速乘角速度估算横向加速度。换向、坡道和打滑时误差会增大。</p>
+<p><a href="turn_meter/motion.csv" id="meterCSV">下载逐帧计算</a></p>
+</details>
+</div>
+</section>
+<div id="controls" class="panel">
+<div class="line"><label for="slider"><span id="pos"></span><small id="total"></small></label><div class="keys note"><span style="--dot:var(--blue)">速度指令</span><span style="--dot:var(--green)">车身实速</span></div></div>
+<canvas id="curve" aria-label="时间轴，纵坐标为车速，单位米每秒"></canvas>
+<input id="slider" type="range" min="0" step="1" value="0" aria-label="选择采样帧">
+<div class="bar">
+<button id="prev" type="button">上一帧</button><button id="play" type="button">播放</button><button id="next" type="button">下一帧</button>
+<label><select id="rate" aria-label="回放速度"><option value=".1">0.1 倍</option><option value=".25" selected>0.25 倍</option><option value=".5">0.5 倍</option><option value="1">原速</option></select></label>
+<a id="jump">查看此刻的轮载和 IMU</a>　<a id="board">查电流</a>
+</div>
+</div>
+<footer>
+<p id="description"></p>
+<p>位置标签、车身实速和电气量用于赛后核对。实线是本帧 C 扫线结果，虚线用同帧阈值和 C 报告的距离复原。中点只表示几何关系，十字和坡道不一定采用它转向。点击速度曲线或拖动时间轴，键盘方向键可逐帧移动。</p>
+</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), show=(id,s)=>{by(id).textContent=s};
+const cfg=JSON.parse(by("data").textContent),rows=cfg.frames,points=cfg.points;
+const marks=Uint8Array.from(atob(cfg.edges),c=>c.charCodeAt(0));
+const scenes={straight:"直道",bend:"普通弯",exit_lane:"返回直道",ramp:"坡道",s_curve:"S 弯",single:"单环",eight:"八字环",bricks:"连续红砖",cross_ns:"十字",cross_ew:"十字",gap:"断路区",exit:"出口",entry:"入口",zebra:"计时线",stripe:"计时线",garage:"发车区"};
+const modes={START:"出库与校零",TRACK_ROAD:"相机循迹",APPROACH:"入环准备",LOOP:"环内转弯",LEAVE:"出环",EXIT_LINE:"离开白路",TURN_BACK:"短回转",REACQUIRE:"寻找入口",OUTSIDE:"沿连接路径回转",HALT:"停止"};
+const flags={straight:"直道加速",brake:"提前减速",exit:"确认断口",bend:"S 弯",cross:"过十字",loop:"入环",ramp:"下坡",stripe_ring1:"首圈线旁搜环",stripe_ring2:"次圈线旁搜环",grade_side:"坡后遇砖",side:"单边修正"};
+const step=1000/cfg.hz, last=rows.length-1,slider=by("slider"),cur=by("curve"), photo=by("photo");
+const bound=n=>Math.max(0,Math.min(last,Math.round(n))), frame=ms=>bound(ms/step);
+let at=0,playing=false,baseT,baseTime,raf=null,buf=document.createElement("canvas");
+const bank=new Map();
+slider.max=last;
+show("total"," / "+(rows[last][0]/1000).toFixed(2)+" s");
+const profileName={reserve:"练习参数",fast:"快速参数",balance:"配重试验参数",shade:"暗光练习",old_confirm:"旧断口判据",slow_camera:"低帧率",no_fan:"关闭风机",low_grip:"低附着",capped:"直道限速",raised:"提高直道上限",farther:"延长前瞻"};
+const timing=cfg.elapsed==null?"未完成，已跑完 "+cfg.done+" / "+cfg.laps+" 圈":(cfg.laps===2?"两圈":cfg.laps+" 圈")+"过线用时 "+cfg.elapsed.toFixed(3)+" s";
+show("description",(profileName[cfg.preset]||cfg.preset)+"　·　"+cfg.hz+" Hz　·　"+timing+"。滑块时间从仿真开始算起。");
+by("jump").hidden=!cfg.dashboard;by("board").hidden=!cfg.board;
+by("motion").hidden=!cfg.motion;
+if(!cfg.motion)by("meterCSV").removeAttribute("href");
+for(const [k,title] of Object.entries(flags)){
+ if(points[k]==null) continue;
+ const b=document.createElement("button");b.type="button";b.textContent=title;b.dataset.frame=frame(points[k]);
+ b.onclick=()=>jump(+b.dataset.frame);by("choices").append(b);
+}
+function drawImage(i){
+ const pg=Math.floor(i/64),c=photo.getContext("2d");
+ if(!bank.has(pg)){
+  const img=new Image();
+  img.onload=()=>{if(Math.floor(at/64)===pg)drawImage(at)};
+  img.onerror=()=>{bank.delete(pg);show("warn","相机图块缺失，请保留同目录里的 camera 文件夹。")};
+  bank.set(pg,img);img.src="camera/"+String(pg).padStart(4,"0")+".png";
+  if(bank.size>5)bank.delete(bank.keys().next().value);
+ }
+ const pic=bank.get(pg);
+ if(!pic?.naturalWidth){c.clearRect(0,0,752,480);return}
+ show("warn","");c.imageSmoothingEnabled=false;
+ c.drawImage(pic,i%8*188,(i%64>>3)*120,188,120,0,0,752,480);
+ if(!by("overlay").checked)return;
+ const side=(j,k)=>marks[i*240+j*2+k];
+ c.lineWidth=5;
+ for(const k of [0,1]){
+  c.strokeStyle=k?"#ff902d":"#00e596";
+  for(const [a,b] of [[10,35],[35,115]]){
+   c.beginPath();c.setLineDash(a===10?[6,5]:[]);let active=false;
+   for(let j=a;j<b;j++){
+    const x=side(j,k);
+    if(x>187){active=false;continue}
+    if(active)c.lineTo(x*4+2,j*4+2);else c.moveTo(x*4+2,j*4+2);active=true;
+   }
+   c.stroke();
+  }
+ }
+ c.fillStyle="#294ac7";c.setLineDash([]);
+ for(let j=36;j<115;j+=4){
+  const l=side(j,0),r=side(j,1);
+  if(l<188&&r<188){c.beginPath();c.arc((l+r)*2+2,j*4+2,3.7,0,2*Math.PI);c.fill()}
+ }
+}
+function describe(r){
+ const [,,,mode,clear,k,far,tight,across,stage,radius,edge,votes,cap]=r;
+ const [extended,bonus,valid,pitch,estimate]=r.slice(23);
+ const fmt=x=>x.toFixed(2);
+  const cue=cfg.hints?.[at];
+  if(cue?.kind==="side")return [cue.stage===2?"下坡回平，开始单边修正":"单边修正保持中",
+    "标记的蓝点是可见白带中点。遇到遮挡时，用完整一侧和估计路宽 "+cue.width+" mm 恢复中心，证据不足时保向。此帧转角指令 "+cue.angle.toFixed(3)+" rad，舵机 "+cue.servo+" μs。"];
+  if(cue?.kind==="ring"){
+    const title=(cue.side==="right"?"右环":"左环")+"候选　"+cue.votes+" / 4 票";
+    if(cue.blocked)return [title,"扣除零偏后的角速度为 "+cue.yaw.toFixed(3)+" rad/s，绝对值达到 0.25，暂停线旁搜环。本帧不增加票数。"];
+    const stripe=cue.armed?"正在确认计时线。":"计时线确认后已走 "+cue.since.toFixed(1)+" mm。";
+    return [title,stripe+"环岛候选在前方约 "+fmt(cue.x)+" m。"+(mode==="APPROACH"?"达到四票，开始接近环岛。":"继续用新帧核对位置，等满四票再入环。")];
+  }
+ if(mode==="HALT")return ["停车指令生效","车轮和车身仍可能有短暂的速度滞后。"];
+ if(mode==="START")return ["起步前先建立参考","静止估计陀螺零偏，识别入口与相邻路口间距。"];
+ if(mode==="EXIT_LINE"||mode==="OUTSIDE"||mode==="TURN_BACK"||mode==="REACQUIRE"){
+  if(edge>0 && (bonus||votes>=4) && (at===0||rows[at-1][3]==="TRACK_ROAD"))
+    return ["确认断口，距离约 "+fmt(edge)+" m",bonus?"九帧中有五次一致，最近两帧有效。根据位姿选择回转路径。":"短窗口内已得到足够证据。按到出口的剩余距离安排转弯。"];
+  return ["按本车估计的位姿回转","后轮编码器估计里程，陀螺仪积分航向。看到入口后再用相机修正。"];
+ }
+ if(mode==="APPROACH"||mode==="LOOP"||mode==="LEAVE")
+  return ["环岛估计半径 "+fmt(radius)+" m","识别暗区并拟合环心，结合积分航向分配入环、环中和换向前的速度。"];
+ if(edge>0)return ["可能是断口，距离 "+fmt(edge)+" m","最近五帧有 "+votes+" 票，九帧有 "+extended+" 票。轮速里程加相机估距应指向同一处出口。"];
+ if(stage)return ["坡道，估计俯仰 "+pitch.toFixed(1)+"°","用远端路宽与俯仰变化确认坡道。坡顶压低车速，车身转入下坡后恢复。"];
+ if(tight)return ["前方急弯"+(estimate>0?"，半径 "+fmt(estimate)+" m":""),"外侧边界拟合出较小半径。内侧短时不可见也要控制弯速。"];
+ if(across && far>.66)return ["十字对侧可见至 "+fmt(far)+" m","近处边界消失时，检查正前方是否连续为白路、远端路宽是否正常。"];
+ if(!valid)return ["中线暂不可用","根据当前动作保向或降速。若画面长期失效，控制器会请求停车。"];
+ if(clear>0 && k<.55)return ["连续直路可见 "+fmt(clear)+" m","刹车距离随车速的平方增加。当前路面给出的局部上限约 "+fmt(cap)+" m/s，输出还受动作状态和加减速限制。"];
+ if(k>0)return ["前瞻曲率约 "+fmt(k)+" m⁻¹","多行边界投到地面，取所需曲率的最大值，评估缓弯是否允许加速。"];
+ return ["观察近处边界与车身方向","此帧没有足够的连续直路或缓弯证据。根据当前动作、最近转角和轮速调整。"];
+}
+function plot(){
+ const w=cur.clientWidth,h=128,dpr=Math.min(devicePixelRatio||1,2);
+ if(w<1)return;
+ buf.width=cur.width=w*dpr;buf.height=cur.height=h*dpr;
+ const c=buf.getContext("2d");c.scale(dpr,dpr);
+ const ink=getComputedStyle(document.documentElement);const color=n=>ink.getPropertyValue("--"+n).trim();
+ c.font='12px system-ui';c.lineWidth=1;
+ for(const y of [0,2,4]){
+  c.fillStyle=color("muted");c.fillText(y===4?"4 m/s":String(y),0,116-24*y);
+  c.strokeStyle=color("hair");c.beginPath();c.moveTo(39,112-24*y);c.lineTo(w-3,112-24*y);c.stroke();
+ }
+ for(const [k,col] of [[14,"blue"],[15,"green"]]){
+  c.strokeStyle=color(col);c.lineWidth=1.8;c.beginPath();
+  rows.forEach((r,i)=>c.lineTo(39+(w-42)*i/last,112-24*r[k]));c.stroke();
+ }
+ marker();
+}
+function marker(){
+ if(!buf.width||!buf.height||!cur.width||!cur.height||!cur.clientWidth)return;
+ const c=cur.getContext("2d");
+ c.clearRect(0,0,cur.width,cur.height);c.drawImage(buf,0,0);
+ const w=cur.clientWidth,s=cur.width/w;
+ c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
+ c.fillRect((38+(w-42)*at/last)*s,3*s,2*s,119*s);
+}
+function update(n){
+ at=bound(n);slider.value=at;
+ const r=rows[at],z=describe(r);
+ show("scene",scenes[r[2]]||r[2]);show("frame","第 "+r[1]+" 帧　188 × 120");
+ show("state",modes[r[3]]||r[3]);show("pos",(r[0]/1000).toFixed(2)+" s");
+ show("target",r[14].toFixed(2));show("speed",r[15].toFixed(2));show("cue",z[0]);show("detail",z[1]);
+ show("wheels",r[18].toFixed(2)+" / "+r[19].toFixed(2)+" m/s");
+ show("measured",r[16].toFixed(2)+" m/s　"+r[17].toFixed(2)+" rad/s");
+ show("cut",r[21]+" / "+r[22]+" ms");show("pack",r[20]===null?"尚未采样":r[20].toFixed(2)+" A");
+ if(cfg.motion){
+  const [travel,k,ay,imu,gz]=r.slice(28),fmt=(v,n=2)=>v==null?"—":v.toFixed(n);
+  show("travel",fmt(travel,1)+" mm");show("yawCorr",fmt(gz,3)+" rad/s");
+  show("curvatures",fmt(r[5]||null)+" / "+fmt(k==null?null:Math.abs(k))+" m⁻¹");
+  show("accels",fmt(ay)+" / "+fmt(imu)+" m/s²");
+ }
+ if(cfg.dashboard)by("jump").href="dashboard.html#ms-"+r[0];
+ if(cfg.board)by("board").href="board.html#ms-"+r[0];
+ slider.setAttribute("aria-valuetext","第 "+r[1]+" 帧，"+(r[0]/1000).toFixed(2)+" 秒");
+ for(const b of by("choices").children)b.setAttribute("aria-pressed",+b.dataset.frame===at);
+ drawImage(at);marker();
+}
+function stop(){playing=false;cancelAnimationFrame(raf);show("play","播放")}
+function jump(n){stop();update(n)}
+function animate(t){
+ if(!playing)return;
+ const i=frame(baseT+(t-baseTime)*Number(by("rate").value));
+ if(i!==at)update(i);
+ if(at===last)stop();else raf=requestAnimationFrame(animate);
+}
+function start(){
+ if(at===last)update(0);baseT=rows[at][0];baseTime=performance.now();
+ playing=true;show("play","暂停");raf=requestAnimationFrame(animate);
+}
+by("play").onclick=()=>playing?stop():start();
+by("prev").onclick=()=>jump(at-1);by("next").onclick=()=>jump(at+1);
+by("rate").onchange=()=>{if(playing){stop();start()}};
+by("overlay").onchange=()=>drawImage(at);
+slider.oninput=()=>jump(slider.valueAsNumber);
+cur.onclick=e=>jump((e.offsetX-39)/(cur.clientWidth-42)*last);
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("button,input,select,a")||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();jump(at+(e.key==="ArrowRight"?1:-1))}
+ if(e.code==="Space"){e.preventDefault();by("play").click()}
+});
+function init(){
+ const match=location.hash.match(/^#ms-(\d+)$/);
+ jump(frame(match?Number(match[1]):(points.brake??points.straight??0)));
+}
+window.addEventListener("hashchange",init);
+new ResizeObserver(plot).observe(cur);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",plot);
+plot();init();
+</script>
+</body>
+</html>

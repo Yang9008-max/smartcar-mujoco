@@ -1,0 +1,69 @@
+﻿profile,grams,group,case,args,original,transition,before_s,after_s,before_penalty_s,after_penalty_s,before_end,after_end,before_unloaded_ms,after_unloaded_ms,before_ok,after_ok
+balance,20,layouts,standard,--layout standard --duration 141,通过,通过,49.164531,49.164531,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,edged,--layout edged --duration 141,通过,通过,48.922003,48.922003,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,mirror,--layout mirror --duration 141,通过,通过,49.079945,49.079945,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,compact,--layout compact --duration 141,通过,通过,40.863543,40.863543,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,detour,--layout detour --duration 141,通过,通过,64.12411,64.12411,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,ring_exit,--layout ring_exit --duration 141,通过,通过,49.487435,49.487435,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,ring_entry,--layout ring_entry --duration 141,罚 30 秒,通过,47.503556,48.475832,30.0,0.0,FINISHED,FINISHED,0.0,0.0,0,1
+balance,20,layouts,standard_22189,--layout standard --course-seed 22189 --duration 141,通过,通过,48.897796,48.897796,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,edged_22189,--layout edged --course-seed 22189 --duration 141,通过,通过,48.629811,48.629811,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,mirror_22189,--layout mirror --course-seed 22189 --duration 141,通过,通过,50.069031,50.069031,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,compact_22189,--layout compact --course-seed 22189 --duration 141,通过,通过,41.513289,41.513289,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,detour_22189,--layout detour --course-seed 22189 --duration 141,通过,通过,64.728372,64.728372,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,ring_exit_22189,--layout ring_exit --course-seed 22189 --duration 141,通过,通过,49.653413,49.653413,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,layouts,ring_entry_22189,--layout ring_entry --course-seed 22189 --duration 141,罚 30 秒,通过,47.103685,47.967336,30.0,0.0,FINISHED,FINISHED,0.0,0.0,0,1
+balance,20,angles,offset,--layout standard --exit-deg 0 --exit-dx -0.62,通过,通过,50.47545,50.47545,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,slant,--layout standard --exit-deg -15 --exit-dx -0.45,通过,通过,51.232149,51.232149,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,mirror,--layout mirror --exit-deg -15 --exit-dx -0.45,通过,通过,51.013388,51.013388,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,shallow,--layout standard --exit-deg -10 --exit-dx 0.18,通过,通过,50.985043,50.985043,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,opposite,--layout standard --exit-deg 7 --exit-dx -0.35,通过,通过,50.221379,50.221379,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,wide,--layout standard --exit-deg -22 --exit-dx -0.85,通过,通过,52.737273,52.737273,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,angles,black,--layout edged --exit-deg -12 --exit-dx -0.35,通过,通过,50.528216,50.528216,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22190,--layout standard --exit-deg -18 --exit-dx -0.58 --course-seed 22190,通过,通过,51.905827,51.905827,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22191,--layout mirror --exit-deg -11 --exit-dx -0.14 --course-seed 22191,通过,通过,50.752506,50.752506,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22192,--layout edged --exit-deg -9 --exit-dx 0.12 --course-seed 22192,通过,通过,51.030649,51.030649,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22193,--layout standard --exit-deg 4 --exit-dx -0.55 --course-seed 22193,通过,通过,49.955693,49.955693,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22194,--layout mirror --exit-deg -13 --exit-dx -0.32 --course-seed 22194,通过,通过,50.519607,50.519607,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,checks,unseen_22195,--layout edged --exit-deg -20 --exit-dx -0.72 --course-seed 22195,通过,通过,51.888499,51.888499,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,standard,--layout standard --course-seed 36107 --duration 141,通过,通过,48.779537,48.779537,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,edged,--layout edged --course-seed 36108 --duration 141,通过,通过,49.408452,49.408452,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,mirror,--layout mirror --course-seed 36109 --duration 141,通过,通过,49.359974,49.359974,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,compact,--layout compact --course-seed 36110 --duration 141,越界或翻车,通过,,40.93726,0.0,0.0,BOUNDARY,FINISHED,758.0,0.0,0,1
+balance,20,fresh,detour,--layout detour --course-seed 36111 --duration 141,通过,通过,65.466175,65.466175,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,ring_exit,--layout ring_exit --course-seed 36112 --duration 141,通过,通过,49.593624,49.593624,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+balance,20,fresh,ring_entry,--layout ring_entry --course-seed 36113 --duration 141,失载 4 ms，罚 30 秒,失载 4 ms,47.124132,48.115079,30.0,0.0,FINISHED,FINISHED,4.0,4.0,0,0
+reserve,0,layouts,standard,--layout standard --duration 141,通过,通过,50.705296,50.705296,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,edged,--layout edged --duration 141,通过,通过,50.459381,50.459381,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,mirror,--layout mirror --duration 141,通过,通过,50.590353,50.590353,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,compact,--layout compact --duration 141,圈速未达标,圈速未达标,42.159966,42.159966,0.0,0.0,FINISHED,FINISHED,0.0,0.0,0,0
+reserve,0,layouts,detour,--layout detour --duration 141,通过,通过,65.675968,65.675968,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,ring_exit,--layout ring_exit --duration 141,通过,通过,51.117487,51.117487,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,ring_entry,--layout ring_entry --duration 141,通过,通过,49.714417,49.859747,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,standard_22189,--layout standard --course-seed 22189 --duration 141,通过,通过,50.470273,50.470273,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,edged_22189,--layout edged --course-seed 22189 --duration 141,通过,通过,50.127499,50.127499,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,mirror_22189,--layout mirror --course-seed 22189 --duration 141,通过,通过,51.398534,51.398534,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,compact_22189,--layout compact --course-seed 22189 --duration 141,圈速未达标,圈速未达标,42.809386,42.809386,0.0,0.0,FINISHED,FINISHED,0.0,0.0,0,0
+reserve,0,layouts,detour_22189,--layout detour --course-seed 22189 --duration 141,通过,通过,66.157594,66.157594,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,ring_exit_22189,--layout ring_exit --course-seed 22189 --duration 141,通过,通过,51.586477,51.586477,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,layouts,ring_entry_22189,--layout ring_entry --course-seed 22189 --duration 141,通过,通过,49.256277,49.367938,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,offset,--layout standard --exit-deg 0 --exit-dx -0.62,通过,通过,51.85951,51.85951,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,slant,--layout standard --exit-deg -15 --exit-dx -0.45,通过,通过,52.632576,52.632576,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,mirror,--layout mirror --exit-deg -15 --exit-dx -0.45,通过,通过,52.443532,52.443532,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,shallow,--layout standard --exit-deg -10 --exit-dx 0.18,通过,通过,52.366617,52.366617,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,opposite,--layout standard --exit-deg 7 --exit-dx -0.35,通过,通过,51.595313,51.595313,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,wide,--layout standard --exit-deg -22 --exit-dx -0.85,通过,通过,54.155582,54.155582,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,angles,black,--layout edged --exit-deg -12 --exit-dx -0.35,通过,通过,51.907542,51.907542,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22190,--layout standard --exit-deg -18 --exit-dx -0.58 --course-seed 22190,通过,通过,53.331262,53.331262,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22191,--layout mirror --exit-deg -11 --exit-dx -0.14 --course-seed 22191,通过,通过,52.155967,52.155967,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22192,--layout edged --exit-deg -9 --exit-dx 0.12 --course-seed 22192,通过,通过,52.468777,52.468777,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22193,--layout standard --exit-deg 4 --exit-dx -0.55 --course-seed 22193,通过,通过,51.383542,51.383542,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22194,--layout mirror --exit-deg -13 --exit-dx -0.32 --course-seed 22194,通过,通过,51.92476,51.92476,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,checks,unseen_22195,--layout edged --exit-deg -20 --exit-dx -0.72 --course-seed 22195,通过,通过,53.858796,53.858796,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,standard,--layout standard --course-seed 36107 --duration 141,通过,通过,50.341345,50.341345,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,edged,--layout edged --course-seed 36108 --duration 141,通过,通过,50.955399,50.955399,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,mirror,--layout mirror --course-seed 36109 --duration 141,通过,通过,50.896874,50.896874,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,compact,--layout compact --course-seed 36110 --duration 141,失载 26 ms，圈速未达标,圈速未达标,42.929634,42.301044,0.0,0.0,FINISHED,FINISHED,26.0,0.0,0,0
+reserve,0,fresh,detour,--layout detour --course-seed 36111 --duration 141,通过,通过,66.514869,66.514869,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,ring_exit,--layout ring_exit --course-seed 36112 --duration 141,通过,通过,51.114389,51.114389,0.0,0.0,FINISHED,FINISHED,0.0,0.0,1,1
+reserve,0,fresh,ring_entry,--layout ring_entry --course-seed 36113 --duration 141,失载 2 ms,失载 2 ms,49.27476,49.414422,0.0,0.0,FINISHED,FINISHED,2.0,2.0,0,0

@@ -1,0 +1,9 @@
+﻿trial,samples,min_N,front_min_N,left_min_N,right_min_N,peak_abs_gyro_z,lateral_p95_mm,peak_side_front_mps,unloaded_by_area_samples
+layouts_standard_balance_20,26105,0.81762,1.23895,0.89912,0.81762,4.264254,31.406,0.0496913,
+layouts_ring_entry_balance_20,25610,0.84322,1.27941,0.90888,0.84322,4.322843,25.2,0.0495221,
+fresh_compact_balance_20,21895,0.85289,1.17281,0.85996,0.85289,5.048288,44.969,0.053938,
+fresh_ring_entry_balance_20,25430,0.0,0.0,0.72081,0.88243,4.236557,29.364,0.0491127,eight=1 ramp=1
+layouts_standard_reserve_0,26895,0.74406,1.15406,0.87938,0.74406,3.990481,33.982,0.0493687,
+layouts_ring_entry_reserve_0,26310,0.75875,1.07353,0.87032,0.75875,4.053331,29.004,0.0491366,
+fresh_compact_reserve_0,22590,0.90524,1.12132,0.90524,0.96151,4.737231,44.472,0.0501438,
+fresh_ring_entry_reserve_0,26090,0.0,0.0,0.78516,0.77455,4.029895,25.982,0.049352,ramp=1
